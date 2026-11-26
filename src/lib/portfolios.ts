@@ -57,3 +57,18 @@ const portfoliosMutable: Record<PortfolioId, Portfolio> = {
 // Do I *really* need to freeze these objects? Probably not. But, the design intent is that these should be treated as read-only,
 //   hardcoded information, and this prevents me from accidentally violating that design intent down the line
 export const portfolios = Object.freeze(portfoliosMutable);
+
+// To make the aliases easiest to use, this is a record that tells you the corresponding portfolio ID for any valid alias
+const portfolioAliasesMutable: Record<string, PortfolioId> = {};
+
+Object.entries(portfoliosMutable).forEach(([id, portfolio]) => {
+	// Save any and all aliases to the record
+	portfolio.aliases?.forEach((alias) => {
+		portfolioAliasesMutable[alias] = id as PortfolioId;
+	});
+
+	// Save the id as an alias for itself. May not be necessary, but I could see it being convenient down the line
+	portfolioAliasesMutable[id] = id as PortfolioId;
+});
+
+export const portfolioAliases = Object.freeze(portfolioAliasesMutable);
