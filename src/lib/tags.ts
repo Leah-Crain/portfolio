@@ -18,10 +18,7 @@ export type TagId = 'unreal';
 //   that I wouldn't get any fancy autocomplete to help make sure I don't typo any ID names. This way, easy mistakes like that will be caught
 //   by the type-checker!... I just have to write each ID twice. A sacrifice I am willing to make
 
-/**
- * All of the tags
- */
-export const tags: Readonly<Record<TagId, Tag>> = {
+const tagsMutable: Record<TagId, Tag> = {
 	unreal: {
 		friendlyName: 'Unreal',
 		icon: {
@@ -29,3 +26,8 @@ export const tags: Readonly<Record<TagId, Tag>> = {
 		}
 	}
 };
+
+/**
+ * All of the tags
+ */
+export const tags: Readonly<Record<TagId, Tag>> = Object.freeze(tagsMutable);

@@ -21,7 +21,7 @@ export type PortfolioId = 'gameplay-programming' | 'graphics-programming' | 'web
 
 // All of the hard-coded information about each of my portfolios -- I figure the best thing I can do to make maintaining several portfolios easy is to make as much of it as possible data-driven
 
-export const portfolios: Readonly<Record<PortfolioId, Portfolio>> = {
+const portfoliosMutable: Record<PortfolioId, Portfolio> = {
 	'gameplay-programming': {
 		friendlyName: 'Gameplay Programming',
 		aliases: [
@@ -53,3 +53,7 @@ export const portfolios: Readonly<Record<PortfolioId, Portfolio>> = {
 		aboutMe: 'WEB DEVELOPMENT ABOUT ME'
 	}
 };
+
+// Do I *really* need to freeze these objects? Probably not. But, the design intent is that these should be treated as read-only,
+//   hardcoded information, and this prevents me from accidentally violating that design intent down the line
+export const portfolios = Object.freeze(portfoliosMutable);
