@@ -1,17 +1,43 @@
 import type { PieceId } from './pieces';
 
 /**
- * All of the information about a single portfolio
+ * A portfolio, with a human-friendly name, an about me, and several portfolio pieces
  */
 export type Portfolio = {
+	/**
+	 * The nice, friendly, human-readable name for the portfolio. Should be title case ("Gameplay Programming", not "gameplay programming")
+	 */
 	friendlyName: string;
+
+	/**
+	 * An array of valid aliases for the portfolio. Any of these aliases will redirect to the portfolio's page
+	 */
 	aliases?: string[];
+
+	/**
+	 * A nice about me paragraph for the portfolio. No advised word count as of yet -- page layout is unfinished
+	 */
 	aboutMe: string;
+
+	/**
+	 * The single portfolio piece that should be most highlighted and emphasized on the site. Should be my best individual piece of work or experience relative to the field
+	 */
 	highlightedPieceId?: PieceId;
+
+	/**
+	 * A few portfolio pieces that also look very good
+	 */
 	featuredPieceIds?: PieceId[];
+
+	/**
+	 * A handful of associated portfolio pieces that look good enough to be worth including, but not good enough to highlight
+	 */
 	supplementalPieceIds?: PieceId[];
 };
 
+/**
+ * The IDs of every portfolio
+ */
 export type PortfolioId = 'gameplay-programming' | 'graphics-programming' | 'web-development';
 
 // "Why are the PortfolioIds duplicated between the PortfolioId type and the portfolios record?" you may be asking. Put simply... it's a compromise with Typescript
@@ -56,6 +82,10 @@ const portfoliosMutable: Record<PortfolioId, Portfolio> = {
 
 // Do I *really* need to freeze these objects? Probably not. But, the design intent is that these should be treated as read-only,
 //   hardcoded information, and this prevents me from accidentally violating that design intent down the line
+
+/**
+ * All of the portfolios
+ */
 export const portfolios = Object.freeze(portfoliosMutable);
 
 // To make the aliases easiest to use, this is a record that tells you the corresponding portfolio ID for any valid alias
@@ -71,4 +101,8 @@ Object.entries(portfoliosMutable).forEach(([id, portfolio]) => {
 	portfolioAliasesMutable[id] = id as PortfolioId;
 });
 
+/**
+ * A record of strings and Portfolio IDs -- the keys are valid aliases for portfolios, and the values are the ID of the corresponding portfolio.
+ * Put in an alias, get out a Portfolio ID
+ */
 export const portfolioAliases = Object.freeze(portfolioAliasesMutable);

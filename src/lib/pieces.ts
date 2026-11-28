@@ -1,12 +1,33 @@
 import type { TagId } from './tags';
 
+/**
+ * A portfolio piece. Has a friendly name, detailed description, tags, and an array of images (referenced by hrefs)
+ */
 export type Piece = {
+	/**
+	 * The nice, friendly, human-readable name for the portfolio piece. Should be title case ("Lanternbearer: Elegy of Light", not "lanternbearer")
+	 */
 	friendlyName: string;
+
+	/**
+	 * A detailed description of the portfolio piece and my contributions. No advised word count as of yet -- page layout is unfinished
+	 */
 	description: string;
+
+	/**
+	 * The tags that are relevant to this portfolio piece (such as tools and skills used)
+	 */
 	tagIds: TagId[];
+
+	/**
+	 * An array of images that illustrate the piece. Should be hrefs relative to the site root (no "./[url]" hrefs)
+	 */
 	imageHrefs: string[];
 };
 
+/**
+ * The IDs of every portfolio piece
+ */
 export type PieceId = 'lanternbearer';
 
 // "Why are the PieceIds duplicated between the PieceId type and the pieces record?" you may be asking. Put simply... it's a compromise with Typescript
@@ -26,4 +47,7 @@ const piecesMutable: Record<PieceId, Piece> = {
 	}
 };
 
+/**
+ * All of the portfolio pieces
+ */
 export const pieces: Readonly<Record<PieceId, Piece>> = Object.freeze(piecesMutable);

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { PageProps } from "./$types";
+	import type { PageProps } from './$types';
 
-  const { data: portfolio }: PageProps = $props();
+	const { data: portfolio }: PageProps = $props();
 </script>
 
 <h1>{portfolio.friendlyName}</h1>
