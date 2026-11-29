@@ -10,6 +10,11 @@ export type Piece = {
 	friendlyName: string;
 
 	/**
+	 * A nice short description, 2 sentences at most -- highlight the basic concept of the project and my largest contribution
+	 */
+	shortDescription: string;
+
+	/**
 	 * A detailed description of the portfolio piece and my contributions. No advised word count as of yet -- page layout is unfinished
 	 */
 	description: string;
@@ -23,6 +28,21 @@ export type Piece = {
 	 * An array of images that illustrate the piece. Should be hrefs relative to the site root (no "./[url]" hrefs)
 	 */
 	imageHrefs: string[];
+
+	/**
+	 * An array of alt text strings that accurately but succinctly describe each image. Must be in the same order as the imageHrefs!
+	 */
+	imageAlts: string[];
+
+	/**
+	 * The single image that should be used as the thumbnail for the portfolio piece. Should be relative to the site root (no "./[url]" href)
+	 */
+	thumbnailHref: string;
+
+	/**
+	 * An alt text string for the thumbnail image -- accurate but succinct
+	 */
+	thumbnailAlt: string;
 };
 
 /**
@@ -38,12 +58,17 @@ export type PieceId = 'lanternbearer';
 const piecesMutable: Record<PieceId, Piece> = {
 	lanternbearer: {
 		friendlyName: 'Lanternbearer: Elegy of Light',
+		shortDescription:
+			'A 2D precision platformer based around light. Created player controller, lighting engine, and level elements.',
 		description:
 			'A 2D precision platformer based around light. In this world, \
             anything that is not illuminated might as well not exist -- use your lantern to light up platforms you need and \
             darken obstacles as you explore this world of wizards and light.',
-		tagIds: [],
-		imageHrefs: []
+		tagIds: ['gamemaker', 'gameplay', 'graphics', 'glsl-es'],
+		imageHrefs: [],
+		imageAlts: [],
+		thumbnailHref: '',
+		thumbnailAlt: ''
 	}
 };
 

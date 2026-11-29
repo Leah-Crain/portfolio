@@ -10,6 +10,11 @@ export type Portfolio = {
 	friendlyName: string;
 
 	/**
+	 * The image href to use for the main page, in the background
+	 */
+	backgroundHref: string;
+
+	/**
 	 * An array of valid aliases for the portfolio. Any of these aliases will redirect to the portfolio's page
 	 */
 	aliases?: string[];
@@ -22,7 +27,7 @@ export type Portfolio = {
 	/**
 	 * The single portfolio piece that should be most highlighted and emphasized on the site. Should be my best individual piece of work or experience relative to the field
 	 */
-	highlightedPieceId?: PieceId;
+	highlightedPieceId: PieceId;
 
 	/**
 	 * A few portfolio pieces that also look very good
@@ -50,6 +55,7 @@ export type PortfolioId = 'gameplay-programming' | 'graphics-programming' | 'web
 const portfoliosMutable: Record<PortfolioId, Portfolio> = {
 	'gameplay-programming': {
 		friendlyName: 'Gameplay Programming',
+		backgroundHref: '#lib/assets/temp.png',
 		aliases: [
 			'gameplay-programmer',
 			'gameplay-engineering',
@@ -58,15 +64,19 @@ const portfoliosMutable: Record<PortfolioId, Portfolio> = {
 			'programmer',
 			'gameplay'
 		],
-		aboutMe: 'GAMEPLAY PROGRAMMING ABOUT ME'
+		aboutMe: 'GAMEPLAY PROGRAMMING ABOUT ME',
+		highlightedPieceId: 'lanternbearer'
 	},
 	'graphics-programming': {
 		friendlyName: 'Graphics Programming',
+		backgroundHref: '#lib/assets/temp.png',
 		aliases: ['graphics-programmer', 'graphics'],
-		aboutMe: 'GRAPHICS PROGRAMMING ABOUT ME'
+		aboutMe: 'GRAPHICS PROGRAMMING ABOUT ME',
+		highlightedPieceId: 'lanternbearer'
 	},
 	'web-development': {
 		friendlyName: 'Full-Stack Web Development',
+		backgroundHref: '#lib/assets/temp.png',
 		aliases: [
 			'web-dev',
 			'frontend',
@@ -76,7 +86,8 @@ const portfoliosMutable: Record<PortfolioId, Portfolio> = {
 			'web-engineer',
 			'web'
 		],
-		aboutMe: 'WEB DEVELOPMENT ABOUT ME'
+		aboutMe: 'WEB DEVELOPMENT ABOUT ME',
+		highlightedPieceId: 'lanternbearer'
 	}
 };
 

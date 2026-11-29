@@ -1,13 +1,18 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { portfolios } from '#lib/portfolios.ts';
 </script>
 
-<h1 class="mx-auto">Hello there! Are you here for...</h1>
+<h1>Select a Portfolio:</h1>
 <main>
 	<ul>
 		{#each Object.entries(portfolios) as portfolio (portfolio[0])}
 			<li>
-				{portfolio[1].friendlyName}
+				<a
+					href={resolve('/[portfolioId]', {
+						portfolioId: portfolio[0]
+					})}>{portfolio[1].friendlyName}</a
+				>
 			</li>
 		{/each}
 	</ul>
