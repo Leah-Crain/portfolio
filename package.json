@@ -19,6 +19,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@fortawesome/free-solid-svg-icons": "^7.3.1",
 		"@sveltejs/adapter-static": "^4.0.0",
 		"@sveltejs/enhanced-img": "^1.0.0",
 		"@sveltejs/kit": "^3.0.0",
@@ -42,6 +43,9 @@
 		"vite": "^8.3.0"
 	},
 	"dependencies": {
+		"@fortawesome/fontawesome-svg-core": "^7.3.1",
+		"@fortawesome/free-brands-svg-icons": "^7.3.1",
+		"@fortawesome/free-regular-svg-icons": "^7.3.1",
 		"@fortawesome/svelte-fontawesome": "^0.2.4"
 	}
 }

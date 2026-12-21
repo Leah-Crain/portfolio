@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { contactMethods } from '#lib/constants.ts';
+	import { contactMethods, profileImage, profileImageAlt } from '#lib/constants.ts';
 	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
 	import type { PageProps } from './$types';
 	import PieceThumbnail from './piece-thumbnail.svelte';
@@ -13,16 +13,13 @@
 
 		<section>
 			<h2>About Me</h2>
-			<enhanced:img
-				src="#lib/assets/temp.png"
-				alt="Leah Crain, a young white woman with a light pink half-shave."
-			/>
+			<enhanced:img src={profileImage} alt={profileImageAlt} />
 			<p>{portfolio.aboutMe}</p>
 			<ul>
 				{#each contactMethods as method (method.contact)}
 					<li>
 						<a href={method.anchor} rel="external">
-							<FontAwesomeIcon {...method.icon} />
+							<FontAwesomeIcon icon={method.icon} />
 							{method.contact}
 						</a>
 					</li>
